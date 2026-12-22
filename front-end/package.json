@@ -9,10 +9,14 @@
     "preview": "vite preview",
     "test": "node --test"
   },
-  "engines": {"node": ">=18.0.0"},
+  "engines": {
+    "node": ">=18.0.0"
+  },
   "dependencies": {
     "react": "^19.1.0",
-    "react-dom": "^19.1.0"
+    "react-dom": "^19.1.0",
+    "react-markdown": "^10.1.0",
+    "remark-gfm": "^4.0.1"
   },
   "devDependencies": {
     "@vitejs/plugin-react": "^4.7.0",

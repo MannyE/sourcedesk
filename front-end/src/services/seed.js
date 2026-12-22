@@ -1,5 +1,6 @@
-export const seedDocuments = [
-{id:'d1',name:'Getting Started.md',size:'1.2 KB',scope:'shared',status:'Indexed',date:'Dec 21, 2026',text:'Account setup: To create your workspace, sign in with your work email, verify your email address, and select Create workspace. Invite teammates using Settings > Members. Workspace administrators can manage roles and permissions.\n\nPassword reset: Reset your password by selecting Forgot password on the sign-in page. Enter your registered email address and follow the reset link. The link expires after 30 minutes.'},
-{id:'d2',name:'Billing & Plans.md',size:'980 B',scope:'shared',status:'Indexed',date:'Dec 21, 2026',text:'Subscription plans: All plans include access to the knowledge base and support. The Starter plan supports up to five team members. The Pro plan supports unlimited team members and priority support.\n\nRefund policy: You may request a refund within 14 days of your initial purchase. Contact support with your invoice number. Monthly subscriptions can be canceled at any time; access remains active until the end of the billing period.'},
-{id:'d3',name:'Support Policy.md',size:'1.4 KB',scope:'shared',status:'Indexed',date:'Dec 21, 2026',text:'Support response times: Standard support responds within one business day. Priority support responds within four business hours. Support is available Monday through Friday, 9 AM to 5 PM Eastern Time, excluding holidays.\n\nFor urgent account access issues, include your workspace name and a description of the error. The support team will investigate and update your ticket.'}
-];
+import { markdownDocument } from './knowledge.js';
+
+// Placeholder knowledge base. Each Markdown file in content/knowledge-base becomes a shared document.
+const files = import.meta.glob('../../content/knowledge-base/*.md', { query: '?raw', import: 'default', eager: true });
+
+export const seedDocuments = Object.entries(files).map(([path, text]) => markdownDocument(path, text));
