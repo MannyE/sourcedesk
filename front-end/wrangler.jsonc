@@ -1,5 +1,7 @@
 { 
     "name": "source-desk",
     "compatibility_date": "2026-12-21",
-    "pages_build_output_dir": "/front-end/dist"
+    "assets": {
+        "directory":"./dist"
+    }
 }
